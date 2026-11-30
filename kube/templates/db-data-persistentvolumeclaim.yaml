@@ -1,0 +1,12 @@
+apiVersion: v1 # Version de l'API Kubernetes contenant PersistentVolumeClaim (groupe core v1)
+kind: PersistentVolumeClaim # Type de ressource : demande (réclamation) d'espace de stockage persistant au cluster
+metadata: # Métadonnées du PersistentVolumeClaim
+  labels: # Étiquettes servant à organiser la ressource
+    io.kompose.service: db-data # Label généré par Kompose identifiant ce volume de données MySQL
+  name: db-data # Nom du PVC (référencé par 'claimName: db-data' dans db-deployment.yaml)
+spec: # Spécification des caractéristiques de stockage demandées
+  accessModes: # Modes d'accès autorisés sur le volume
+    - ReadWriteOnce # Lecture/écriture autorisée par un seul nœud Kubernetes à la fois (RWO)
+  resources: # Ressources demandées pour ce volume
+    requests: # Capacité minimale garantie demandée au provisionneur de stockage
+      storage: 100Mi # Taille demandée : 100 Mébioctets (~104,8 Mo)

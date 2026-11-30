@@ -1,0 +1,8 @@
+name: ./kube # Nom du chart Helm (généré par Kompose ; en pratique, éviter './' et utiliser un nom simple comme 'sample-app')
+description: A generated Helm Chart for ./kube from Skippbox Kompose # Description courte du rôle de ce chart Helm
+version: 0.0.1 # Version du chart au format SemVer (MAJEUR.MINEUR.PATCH), à incrémenter à chaque modification du chart
+apiVersion: v2 # Version de l'API Helm utilisée (v2 = Helm 3, la version moderne)
+keywords: # Liste de mots-clés pour faciliter la recherche du chart dans un dépôt Helm
+  - ./kube # Premier mot-clé associé au chart
+sources: # Liste optionnelle des URLs vers le code source du projet (ici vide)
+home: # URL optionnelle de la page d'accueil du projet (ici vide)

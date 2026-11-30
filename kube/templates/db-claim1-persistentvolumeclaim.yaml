@@ -1,0 +1,12 @@
+apiVersion: v1 # Version de l'API Kubernetes contenant PersistentVolumeClaim (groupe core v1)
+kind: PersistentVolumeClaim # Type de ressource : demande d'espace de stockage persistant (ici pour les scripts d'init SQL)
+metadata: # Métadonnées du PersistentVolumeClaim
+  labels: # Étiquettes servant à identifier et classer la ressource
+    io.kompose.service: db-claim1 # Label généré automatiquement par Kompose pour le 2e volume du service db
+  name: db-claim1 # Nom du PVC (référencé par 'claimName: db-claim1' dans db-deployment.yaml)
+spec: # Spécification du stockage demandé
+  accessModes: # Modes d'accès autorisés sur le volume
+    - ReadWriteOnce # Lecture/écriture par un seul nœud Kubernetes à la fois (RWO)
+  resources: # Ressources demandées pour ce volume
+    requests: # Capacité minimale demandée au cluster
+      storage: 100Mi # Taille demandée : 100 Mébioctets (~104,8 Mo)
