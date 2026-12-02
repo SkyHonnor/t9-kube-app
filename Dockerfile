@@ -36,3 +36,9 @@ RUN a2enmod rewrite
 
 # Exposez le port 80
 EXPOSE 80
+
+# Arrêt gracieux d'Apache : à la réception de SIGWINCH, Apache termine les
+# requêtes en cours avant de s'arrêter (SIGTERM les couperait net).
+# Indispensable pour des mises à jour sans coupure sur Kubernetes.
+# L'image php:*-apache le définit déjà ; on le rend explicite ici.
+STOPSIGNAL SIGWINCH
