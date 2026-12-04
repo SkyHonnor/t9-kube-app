@@ -4,7 +4,7 @@
 - Site en PHP
 - Gestion schéma DB 
 - Tests
-- Déploiement kube
+- Déploiement Kubernetes : voir le repo `t9-kube-gitops` (chart Helm `charts/sample-app-chart`, déployé par ArgoCD)
 
 ## Avant tout votre fichier .env 
 
